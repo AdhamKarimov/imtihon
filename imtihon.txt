@@ -1,0 +1,63 @@
+create table users(
+id serial primary key,
+full_name varchar (100),
+email varchar(100),
+password text,
+created_at timestamp
+);
+
+
+create table authors(
+id serial primary key,
+full_name varchar(100),
+countr varchar (100)
+);
+
+create table genres(
+id serial primary key,
+name varchar(50)
+);
+
+
+create table books(
+id serial primary key,
+title varchar (150),
+author_id integer references authors(id),
+desciption text,
+published_year integer ,
+genre_id integer references genres(id) ,
+created_at timestamp
+);
+
+
+
+create table comments(
+id serial primary key,
+user_id integer references users(id),
+book_id integer references books(id),
+content text ,
+created_at timestamp
+);
+
+savollar
+a variant
+
+1chi savol
+select * from books
+order by published_year
+
+2chi savol
+select genre_id ,count(*) from books
+group by genre_id
+
+3chi savol
+select b.title from books b
+inner join comments c on c.book_id=b.id
+where c.id is null
+
+4chi savol
+select b.id,b.title,count(c.id) from books b
+inner join comments  c  on c.book_id = b.id
+group by b.id, b.title
+order by count(c.id) desc
+limit 5;
